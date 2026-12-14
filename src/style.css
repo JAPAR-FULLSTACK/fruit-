@@ -1,0 +1,705 @@
+/* ==================================================
+   1. MENGAMBIL FONT DARI GOOGLE FONTS
+   ================================================== */
+
+/* Menggunakan font DM Sans untuk tulisan biasa
+   dan Fraunces untuk judul agar tampilan lebih menarik. */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap');
+
+
+/* ==================================================
+   2. PENGATURAN DASAR WEBSITE
+   ================================================== */
+
+:root {
+  /* Menentukan font utama halaman. */
+  font-family: 'DM Sans', Arial, sans-serif;
+
+  /* Mengatur warna teks utama. */
+  color: #263d2d;
+
+  /* Mengatur warna background halaman. */
+  background: #f4f0df;
+
+  /* Menghindari browser membuat variasi font otomatis. */
+  font-synthesis: none;
+
+  /* Membuat tampilan tulisan lebih halus. */
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+
+  /* Variabel warna agar mudah digunakan berulang kali. */
+  --green: #315d3c;
+  --green-dark: #24452e;
+  --cream: #fffdf5;
+  --orange: #d97b37;
+  --line: #e7e2d0;
+}
+
+
+/* ==================================================
+   3. RESET CSS
+   ================================================== */
+
+/* Mengatur perhitungan ukuran elemen agar lebih konsisten. */
+* {
+  box-sizing: border-box;
+}
+
+/* Menghilangkan margin bawaan browser
+   dan memastikan halaman memiliki tinggi minimal satu layar. */
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+/* Membuat font tombol dan input mengikuti font utama. */
+button,
+input {
+  font: inherit;
+}
+
+/* Mengubah kursor menjadi tangan ketika tombol diarahkan. */
+button {
+  cursor: pointer;
+}
+
+
+/* ==================================================
+   4. CONTAINER UTAMA APLIKASI
+   ================================================== */
+
+/* Mengatur lebar maksimal halaman dan posisi di tengah.
+   Lebar maksimal 1120 pixel dengan jarak 40 pixel di sisi layar. */
+.app-shell {
+  width: min(1120px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+
+/* ==================================================
+   5. HEADER ATAU TOPBAR
+   ================================================== */
+
+/* Mengatur posisi logo dan elemen header
+   agar berada dalam satu baris. */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 0;
+}
+
+/* Mengatur tampilan bagian logo dan nama game. */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Membuat kotak logo dengan warna hijau dan sudut melengkung. */
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  color: #fffdf5;
+  background: var(--green);
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+/* Mengatur tulisan nama game. */
+.brand strong {
+  display: block;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 21px;
+  letter-spacing: .02em;
+  line-height: 1.1;
+}
+
+/* Mengatur tulisan kecil di bawah nama game. */
+.brand small {
+  display: block;
+  margin-top: 3px;
+  color: #71816d;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .16em;
+}
+
+
+/* ==================================================
+   6. KONTEN UTAMA DAN PANEL GAME
+   ================================================== */
+
+/* Mengatur jarak bagian konten utama dari elemen lainnya. */
+.main-content {
+  padding: 12px 0 22px;
+}
+
+/* Membuat panel utama game dengan background putih krem,
+   border, sudut melengkung, dan bayangan. */
+.game-panel {
+  padding: 26px;
+  border: 1px solid #e9e4d5;
+  border-radius: 24px;
+  background: rgba(255,253,245,.85);
+  box-shadow: 0 18px 50px rgba(63,76,48,.08);
+}
+
+/* Mengatur posisi judul game dan informasi HUD.
+   Keduanya ditempatkan dalam satu baris. */
+.game-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 20px;
+}
+
+/* Mengatur tulisan kecil di atas judul. */
+.eyebrow {
+  margin: 0 0 8px;
+  color: #8b9a71;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .17em;
+}
+
+/* Mengatur tampilan judul h1 dan h2. */
+h1,
+h2 {
+  margin: 0;
+  color: var(--green-dark);
+  font-family: 'Fraunces', Georgia, serif;
+}
+
+/* Mengatur ukuran judul utama secara responsif. */
+h1 {
+  font-size: clamp(28px, 4vw, 40px);
+  letter-spacing: -.035em;
+}
+
+/* Mengatur tulisan deskripsi di bawah judul. */
+.intro-text {
+  margin: 7px 0 0;
+  color: #75816d;
+  font-size: 13px;
+}
+
+
+/* ==================================================
+   7. HUD (HEADS-UP DISPLAY)
+   ================================================== */
+
+/* Mengatur posisi informasi skor, level, dan nyawa.
+   Menggunakan flex agar tampil bersebelahan. */
+.hud {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+/* Mengatur kotak masing-masing informasi HUD. */
+.hud-item {
+  min-width: 66px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  text-align: center;
+}
+
+/* Mengatur tulisan label HUD seperti SCORE, LEVEL, dan LIVES. */
+.hud-item span {
+  display: block;
+  color: #87917d;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .1em;
+}
+
+/* Mengatur angka skor, level, dan nyawa. */
+.hud-item strong {
+  display: block;
+  margin-top: 2px;
+  color: var(--green);
+  font-size: 19px;
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* ==================================================
+   8. TOMBOL PERMAINAN
+   ================================================== */
+
+/* Mengatur tampilan tombol ketika dalam kondisi disabled.
+   Tombol menjadi lebih transparan dan tidak bisa digunakan. */
+.button:disabled {
+  cursor: not-allowed;
+  opacity: .45;
+  transform: none;
+}
+
+/* Mengatur desain dasar seluruh tombol. */
+.button {
+  min-height: 42px;
+  padding: 0 17px;
+  border: 0;
+  border-radius: 11px;
+  font-size: 12px;
+  font-weight: 700;
+
+  /* Membuat perubahan tampilan tombol menjadi lebih halus. */
+  transition: transform .15s ease, background .15s ease;
+}
+
+/* Memberikan efek tombol sedikit naik saat diarahkan kursor. */
+.button:hover,
+.direction-button:hover {
+  transform: translateY(-1px);
+}
+
+/* Tombol utama dengan background hijau dan tulisan putih. */
+.button-primary {
+  color: white;
+  background: var(--green);
+}
+
+/* Mengubah warna tombol utama ketika diarahkan kursor. */
+.button-primary:hover {
+  background: var(--green-dark);
+}
+
+/* Tombol sekunder dengan tampilan lebih lembut. */
+.button-soft {
+  color: var(--green);
+  border: 1px solid #dce4d5;
+  background: #f1f5eb;
+}
+
+/* Mengubah background tombol sekunder saat hover. */
+.button-soft:hover {
+  background: #e7efdf;
+}
+
+/* Tombol tanpa background untuk tindakan biasa. */
+.button-text {
+  color: #71816d;
+  background: transparent;
+}
+
+/* Mengatur ukuran minimal tombol Pause. */
+.pause-button {
+  min-width: 66px;
+}
+
+
+/* ==================================================
+   9. AREA PERMAINAN CANVAS
+   ================================================== */
+
+/* Menjadi pembungkus Canvas dan halaman overlay.
+   position relative digunakan agar halaman overlay
+   dapat diposisikan di atas Canvas.
+   overflow hidden menyembunyikan bagian yang keluar dari area. */
+.stage-wrap {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(49,93,60,.13);
+  border-radius: 17px;
+  background: #dceccf;
+}
+
+/* Mengatur tampilan Canvas.
+   display block menghilangkan ruang kosong bawaan elemen inline.
+   aspect-ratio membuat perbandingan lebar dan tinggi 8:5. */
+#gameCanvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 8 / 5;
+}
+
+
+/* ==================================================
+   10. HALAMAN OVERLAY GAME
+   ================================================== */
+
+/* Mengatur halaman overlay seperti Main Menu, Pause,
+   Settings, Leaderboard, Credits, dan Game Over.
+   position absolute membuatnya berada di atas Canvas.
+   inset 0 membuat overlay memenuhi area pembungkus.
+   display grid dan place-items center menempatkan
+   kotak konten di tengah. */
+.screen {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+
+  /* Memberikan lapisan gelap transparan di belakang menu. */
+  background: rgba(32,49,35,.25);
+
+  /* Memberikan efek blur pada tampilan di belakang overlay. */
+  backdrop-filter: blur(3px);
+}
+
+/* Menyembunyikan halaman yang memiliki atribut hidden. */
+.screen[hidden] {
+  display: none;
+}
+
+/* Mengatur kotak konten yang muncul pada setiap halaman overlay. */
+.screen-card {
+  width: min(420px, 100%);
+  padding: 28px 30px;
+  border: 1px solid rgba(255,255,255,.75);
+  border-radius: 20px;
+  background: var(--cream);
+  box-shadow: 0 18px 60px rgba(28,48,30,.18);
+  text-align: center;
+}
+
+/* Mengatur judul di dalam kotak overlay. */
+.screen-card h2 {
+  margin-bottom: 9px;
+  font-size: 32px;
+  letter-spacing: -.03em;
+}
+
+/* Mengatur paragraf deskripsi di dalam overlay. */
+.screen-card p:not(.eyebrow):not(.save-message) {
+  margin: 0 auto 17px;
+  max-width: 330px;
+  color: #77816f;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Menyusun tombol-tombol menu secara vertikal.
+   gap memberikan jarak antar tombol. */
+.menu-buttons {
+  display: grid;
+  gap: 9px;
+  margin-top: 20px;
+}
+
+/* Membuat semua tombol menu memiliki lebar penuh. */
+.menu-buttons .button {
+  width: 100%;
+}
+
+/* Mengatur ukuran kotak overlay yang lebih kecil. */
+.compact-card {
+  width: min(390px, 100%);
+  padding: 25px 28px;
+}
+
+/* Membuat tombol dalam compact-card memiliki lebar penuh
+   dan memberikan jarak bagian atas. */
+.compact-card > .button {
+  width: 100%;
+  margin-top: 9px;
+}
+
+
+/* ==================================================
+   11. TAMPILAN LEADERBOARD
+   ================================================== */
+
+/* Menyusun daftar leaderboard secara vertikal. */
+.leaderboard-list {
+  display: grid;
+  gap: 7px;
+  margin: 17px 0;
+  padding: 0;
+
+  /* Menghilangkan penomoran bawaan daftar HTML. */
+  list-style-position: inside;
+
+  text-align: left;
+}
+
+/* Mengatur tampilan setiap baris pemain di leaderboard. */
+.leaderboard-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 9px;
+  background: #f1f5eb;
+  color: #53634f;
+  font-size: 12px;
+}
+
+/* Memberikan warna hijau pada skor pemain. */
+.leaderboard-list strong {
+  color: var(--green);
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* ==================================================
+   12. TAMPILAN INFORMASI DAN GAME OVER
+   ================================================== */
+
+/* Mengatur warna teks sekunder atau teks yang kurang menonjol. */
+.muted {
+  color: #8a9483 !important;
+}
+
+/* Mengatur ukuran tulisan hasil akhir permainan. */
+.final-result {
+  font-size: 15px !important;
+}
+
+/* Membuat angka skor akhir lebih besar dan berwarna hijau. */
+.final-result strong {
+  color: var(--green);
+  font-size: 24px;
+}
+
+/* Mengatur label untuk kolom input nama pemain. */
+.name-label {
+  display: block;
+  margin: 8px 0 6px;
+  color: #60715c;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: left;
+}
+
+/* Mengatur tampilan kolom input nama pemain. */
+.name-input {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid #dce4d5;
+  border-radius: 10px;
+
+  /* Menghilangkan garis outline bawaan browser. */
+  outline: none;
+
+  background: #fff;
+  color: #263d2d;
+}
+
+/* Memberikan penanda ketika input sedang dipilih atau difokuskan. */
+.name-input:focus {
+  border-color: #72936a;
+  box-shadow: 0 0 0 3px rgba(114,147,106,.13);
+}
+
+/* Mengatur pesan setelah pemain menyimpan skor. */
+.save-message {
+  min-height: 17px;
+  margin: 8px 0 0;
+  color: var(--green);
+  font-size: 11px;
+}
+
+
+/* ==================================================
+   13. FOOTER AREA PERMAINAN
+   ================================================== */
+
+/* Mengatur posisi informasi map dan petunjuk kontrol.
+   Elemen disusun dalam satu baris. */
+.game-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 15px 2px 0;
+}
+
+/* Mengatur tulisan nama map yang sedang dimainkan. */
+.map-name {
+  margin: 0;
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* Mengatur tulisan petunjuk kontrol pemain. */
+.control-hint {
+  margin: 0;
+  color: #7e8978;
+  font-size: 11px;
+}
+
+/* Memberikan warna khusus pada tombol keyboard
+   yang ditampilkan di petunjuk kontrol. */
+.control-hint strong {
+  color: #536b4d;
+}
+
+/* Menyusun tombol kontrol layar sentuh secara horizontal. */
+.mobile-controls {
+  display: flex;
+  gap: 8px;
+}
+
+/* Mengatur tampilan tombol arah kiri dan kanan. */
+.direction-button {
+  width: 45px;
+  height: 39px;
+  border: 1px solid #dce4d5;
+  border-radius: 10px;
+  color: var(--green);
+  background: #f1f5eb;
+  font-size: 19px;
+  font-weight: 700;
+
+  /* Mencegah browser mengambil alih gerakan sentuh
+     sehingga tombol dapat digunakan sebagai kontrol game. */
+  touch-action: none;
+}
+
+
+/* ==================================================
+   14. FOOTER HALAMAN
+   ================================================== */
+
+/* Mengatur tulisan paling bawah halaman.
+   Biasanya digunakan untuk informasi copyright atau pembuat game. */
+.page-footer {
+  padding: 8px 0 26px;
+  color: #96a08e;
+  font-size: 10px;
+  text-align: center;
+}
+
+/* Memberikan jarak di sekitar tanda pemisah footer. */
+.page-footer span {
+  padding: 0 5px;
+}
+
+
+/* ==================================================
+   15. RESPONSIVE DESIGN UNTUK LAYAR MAKSIMAL 760PX
+   ================================================== */
+
+/* Media query digunakan untuk mengubah tampilan
+   ketika game dibuka di perangkat dengan layar lebih kecil,
+   seperti tablet atau smartphone. */
+@media (max-width: 760px) {
+
+  /* Menyesuaikan lebar container untuk perangkat kecil. */
+  .app-shell {
+    width: min(100% - 22px, 620px);
+  }
+
+  /* Mengurangi jarak header agar lebih sesuai untuk layar kecil. */
+  .topbar {
+    padding: 15px 0;
+  }
+
+  /* Mengurangi padding dan ukuran sudut panel game. */
+  .game-panel {
+    padding: 14px;
+    border-radius: 17px;
+  }
+
+  /* Mengubah susunan judul dan HUD menjadi vertikal. */
+  .game-heading {
+    display: block;
+  }
+
+  /* Mengatur HUD menjadi beberapa kolom menggunakan grid. */
+  .hud {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr) auto;
+    margin-top: 16px;
+  }
+
+  /* Mengurangi ukuran kotak informasi HUD. */
+  .hud-item {
+    min-width: 0;
+    padding: 7px 5px;
+  }
+
+  /* Mengurangi padding tombol Pause. */
+  .pause-button {
+    padding: 0 10px;
+  }
+
+  /* Mengurangi ukuran sudut area permainan. */
+  .stage-wrap {
+    border-radius: 12px;
+  }
+
+  /* Mengurangi jarak dalam overlay. */
+  .screen {
+    padding: 10px;
+  }
+
+  /* Mengurangi padding kotak menu. */
+  .screen-card {
+    padding: 20px 18px;
+  }
+
+  /* Mengurangi ukuran judul overlay. */
+  .screen-card h2 {
+    font-size: 27px;
+  }
+
+  /* Mengatur posisi footer agar tetap rapi di layar kecil. */
+  .game-footer {
+    align-items: center;
+  }
+
+  /* Membatasi lebar petunjuk kontrol. */
+  .control-hint {
+    max-width: 55%;
+    line-height: 1.5;
+  }
+
+  /* Menyembunyikan tulisan nama map agar tampilan tidak penuh. */
+  .map-name {
+    display: none;
+  }
+}
+
+
+/* ==================================================
+   16. RESPONSIVE DESIGN UNTUK LAYAR MAKSIMAL 420PX
+   ================================================== */
+
+/* Pengaturan tambahan untuk smartphone dengan layar kecil. */
+@media (max-width: 420px) {
+
+  /* HUD menggunakan tiga kolom agar informasi lebih rapi. */
+  .hud {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* Tombol Pause ditempatkan pada baris penuh di bawah HUD. */
+  .pause-button {
+    grid-column: 1 / -1;
+  }
+
+  /* Menyesuaikan posisi footer pada smartphone. */
+  .game-footer {
+    align-items: flex-start;
+  }
+
+  /* Mengatur lebar petunjuk kontrol. */
+  .control-hint {
+    max-width: 58%;
+  }
+
+  /* Memperkecil tombol arah untuk layar smartphone. */
+  .direction-button {
+    width: 40px;
+  }
+}

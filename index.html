@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f0df" />
+    <title>PANEN! Fruit Catcher</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="PANEN Fruit Catcher">
+          <span class="brand-mark">P</span>
+          <span><strong>PANEN!</strong><small>FRUIT CATCHER</small></span>
+        </a>
+        <button id="topSoundButton" class="button button-soft" type="button">Suara: Aktif</button>
+      </header>
+
+      <main class="main-content">
+        <section class="game-panel" aria-label="Permainan PANEN Fruit Catcher">
+          <div class="game-heading">
+            <div>
+              <p class="eyebrow">ARCADE GAME</p>
+              <h1>PANEN! Fruit Catcher</h1>
+              <p class="intro-text">Tangkap buah yang jatuh dan kumpulkan skor sebanyak mungkin.</p>
+            </div>
+            <div class="hud" id="gameHud" aria-live="polite">
+              <div class="hud-item"><span>SKOR</span><strong id="scoreValue">0</strong></div>
+              <div class="hud-item"><span>LEVEL</span><strong id="levelValue">1</strong></div>
+              <div class="hud-item"><span>NYAWA</span><strong id="livesValue">3</strong></div>
+              <button id="pauseButton" class="button button-soft pause-button" type="button">Jeda</button>
+            </div>
+          </div>
+
+          <div class="stage-wrap">
+            <canvas id="gameCanvas" width="800" height="500" aria-label="Area permainan menangkap buah"></canvas>
+
+            <section id="menuScreen" class="screen" aria-labelledby="menuTitle">
+              <div class="screen-card">
+                <p class="eyebrow">SELAMAT DATANG DI KEBUN</p>
+                <h2 id="menuTitle">Siap panen?</h2>
+                <p>Tangkap buah sebanyak mungkin. Jangan sampai buah terlewat!</p>
+                <div class="menu-buttons">
+                  <button id="playButton" class="button button-primary" type="button">Mulai Bermain</button>
+                  <button id="settingsButton" class="button button-soft" type="button">Pengaturan Suara</button>
+                  <button id="leaderboardButton" class="button button-soft" type="button">Leaderboard</button>
+                  <button id="creditsButton" class="button button-text" type="button">Credits</button>
+                </div>
+              </div>
+            </section>
+
+            <section id="settingsScreen" class="screen" hidden aria-labelledby="settingsTitle">
+              <div class="screen-card compact-card">
+                <p class="eyebrow">PENGATURAN</p>
+                <h2 id="settingsTitle">Suara permainan</h2>
+                <p>Atur efek suara ketika buah berhasil ditangkap.</p>
+                <button id="settingsSoundButton" class="button button-soft" type="button">Suara: Aktif</button>
+                <button id="settingsBackButton" class="button button-primary" type="button">Kembali</button>
+              </div>
+            </section>
+
+            <section id="leaderboardScreen" class="screen" hidden aria-labelledby="leaderboardTitle">
+              <div class="screen-card compact-card">
+                <p class="eyebrow">SKOR TERTINGGI</p>
+                <h2 id="leaderboardTitle">Leaderboard</h2>
+                <ol id="leaderboardList" class="leaderboard-list"></ol>
+                <button id="leaderboardBackButton" class="button button-primary" type="button">Kembali</button>
+              </div>
+            </section>
+
+            <section id="creditsScreen" class="screen" hidden aria-labelledby="creditsTitle">
+              <div class="screen-card compact-card">
+                <p class="eyebrow">TENTANG GAME</p>
+                <h2 id="creditsTitle">Credits</h2>
+                <p><strong>PANEN! Fruit Catcher</strong> adalah game latihan yang dibuat menggunakan TypeScript dan HTML5 Canvas API.</p>
+                <p class="muted">Dibuat sebagai proyek pembelajaran pemrograman.</p>
+                <button id="creditsBackButton" class="button button-primary" type="button">Kembali</button>
+              </div>
+            </section>
+
+            <section id="pauseScreen" class="screen" hidden aria-labelledby="pauseTitle">
+              <div class="screen-card compact-card">
+                <p class="eyebrow">PERMAINAN DIJEDA</p>
+                <h2 id="pauseTitle">Istirahat sebentar</h2>
+                <p>Permainan sedang berhenti sementara.</p>
+                <button id="resumeButton" class="button button-primary" type="button">Lanjutkan</button>
+                <button id="restartPauseButton" class="button button-soft" type="button">Ulangi Permainan</button>
+                <button id="menuPauseButton" class="button button-text" type="button">Kembali ke Menu</button>
+              </div>
+            </section>
+
+            <section id="gameOverScreen" class="screen" hidden aria-labelledby="gameOverTitle">
+              <div class="screen-card compact-card">
+                <p class="eyebrow">PERMAINAN SELESAI</p>
+                <h2 id="gameOverTitle">Panen selesai!</h2>
+                <p class="final-result">Skor kamu: <strong id="finalScoreValue">0</strong></p>
+                <label class="name-label" for="playerNameInput">Nama pemain</label>
+                <input id="playerNameInput" class="name-input" maxlength="16" placeholder="Masukkan nama" autocomplete="off" />
+                <button id="saveScoreButton" class="button button-primary" type="button">Simpan Skor</button>
+                <p id="saveMessage" class="save-message" aria-live="polite"></p>
+                <button id="playAgainButton" class="button button-soft" type="button">Main Lagi</button>
+                <button id="menuGameOverButton" class="button button-text" type="button">Kembali ke Menu</button>
+              </div>
+            </section>
+          </div>
+
+          <div class="game-footer">
+            <p id="mapNameValue" class="map-name">Map: Green Orchard</p>
+            <p class="control-hint">Kontrol: tombol <strong>← →</strong> atau <strong>A / D</strong> untuk menggerakkan keranjang.</p>
+            <div class="mobile-controls" aria-label="Kontrol permainan untuk layar sentuh">
+              <button id="leftButton" class="direction-button" type="button" aria-label="Gerak ke kiri">←</button>
+              <button id="rightButton" class="direction-button" type="button" aria-label="Gerak ke kanan">→</button>
+            </div>
+          </div>
+        </section>
+      </main>
+      <footer class="page-footer">PANEN! Fruit Catcher <span>•</span> Dibuat dengan TypeScript + Canvas API</footer>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
